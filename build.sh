@@ -59,7 +59,7 @@ ubuntu_keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
 ubuntu_keyring_arg=
 ubuntu_upgrade_hook='echo " "'
 case "$CONFIG_DEBIAN_RELEASE" in
-    jammy|mantic|noble)
+    jammy|mantic|noble|resolute|stonking|tenacious)
         if [ ! -f "$ubuntu_keyring" ]; then
             echo "WARNING: $ubuntu_keyring not found!"
             echo "WARNING: You may want to 'apt-get install ubuntu-keyring'"
