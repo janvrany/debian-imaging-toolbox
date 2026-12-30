@@ -55,16 +55,14 @@ mkdir -p $cache_apt
 #
 # Care for Ubuntu
 #
+debian_keyring=/usr/share/keyrings/debian-archive-keyring.gpg
 ubuntu_keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
-ubuntu_keyring_arg=
 ubuntu_upgrade_hook='echo " "'
 case "$CONFIG_DEBIAN_RELEASE" in
     jammy|mantic|noble|resolute|stonking|tenacious)
         if [ ! -f "$ubuntu_keyring" ]; then
             echo "WARNING: $ubuntu_keyring not found!"
             echo "WARNING: You may want to 'apt-get install ubuntu-keyring'"
-        else
-            ubuntu_keyring_arg="--keyring=$ubuntu_keyring"
         fi
 
         # zsdt support has been added to dpkg 1.21.18 (Debian 12 Bookworm)
@@ -86,14 +84,16 @@ case "$CONFIG_DEBIAN_RELEASE" in
         if [ ! -f "$ubuntu_keyring" ]; then
             echo "WARNING: $ubuntu_keyring not found!"
             echo "WARNING: You may want to 'apt-get install ubuntu-keyring'"
-        else
-            ubuntu_keyring_arg="--keyring=$ubuntu_keyring"
         fi
         if [ -z "$CONFIG_DEBIAN_SOURCES" ]; then
             CONFIG_DEBIAN_SOURCES="deb http://archive.ubuntu.com/ubuntu $CONFIG_DEBIAN_RELEASE main universe"
         fi
         ;;
     *)
+        if [ ! -f "$debian_keyring" ]; then
+            echo "WARNING: $debian_keyring not found!"
+            echo "WARNING: You may want to 'apt-get install debian-archive-keyring'"
+        fi
         ;;
 esac
 
@@ -115,7 +115,7 @@ sudo \
 mmdebstrap \
     --variant=minbase \
     --architectures=$CONFIG_DEBIAN_ARCH \
-    $ubuntu_keyring_arg \
+    --keyring=/usr/share/keyrings \
     --skip=download/empty --skip=essential/unlink --skip=cleanup/apt \
     --setup="mkdir -p $(realpath $ROOT)/var/cache/apt/archives/" \
     --setup="sync-in $cache_apt /var/cache/apt/archives/" \
