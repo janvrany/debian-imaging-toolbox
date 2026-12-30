@@ -75,11 +75,11 @@ if findmnt "${ROOT}"; then
     sleep 1
     chroot "${ROOT}" umount /proc
     chroot "${ROOT}" /usr/bin/apt-get --allow-unauthenticated -y install \
-        systemd systemd-sysv libnss-resolve
+        systemd systemd-sysv libnss-resolve systemd-resolved
     chroot "${ROOT}" mount -t proc proc /proc
 else
     chroot "${ROOT}" /usr/bin/apt-get --allow-unauthenticated -y install \
-        systemd systemd-sysv libnss-resolve
+        systemd systemd-sysv libnss-resolve systemd-resolved
 fi
 chroot "${ROOT}" dpkg --configure -a
 
